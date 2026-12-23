@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.sqlite3*
+*.db
+perfil.json
+*.csv
+!laboratorio/*.csv
+!skills/*/assets/*.csv
+!laboratorio/perfil.json
