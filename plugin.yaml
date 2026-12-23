@@ -1,0 +1,32 @@
+name: sharepoint-enterprise
+version: 2.1.0
+manifest_version: 2
+description: SharePoint Enterprise para Hermes Agent. Suporte Microsoft 365, auditoria, histórico e propostas de mudança.
+tags:
+- sharepoint
+- microsoft-365
+- administracao
+- governanca
+- pt-br
+provides_tools:
+- spo2_status
+- spo2_demo
+- spo2_guia
+- spo2_auditar
+- spo2_plano
+- spo2_historico
+- spo2_site
+- spo2_politica
+config_schema:
+  perfil:
+    type: str
+    default: ''
+    description: Diretório absoluto protegido com perfil.json e os CSV de uma organização. Vazio mantém o modo de demonstração.
+  memoria:
+    type: bool
+    default: false
+    description: Permitir somente consulta aos agregados já registrados pelo operador.
+  graph:
+    type: bool
+    default: false
+    description: Permitir consultas Graph com identidade e alvos previamente autorizados no perfil.

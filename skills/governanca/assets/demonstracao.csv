@@ -1,0 +1,6 @@
+SiteKey,Coleta,SharingCapability,LimiteAprovado
+S01,Identity,ExternalUserAndGuestSharing,ExternalUserSharingOnly
+S02,Limit,Disabled,Disabled
+S03,Identity,Disabled,ExternalUserSharingOnly
+S04,Identity,ExistingExternalUserSharingOnly,
+S05,Identity,ExternalUserSharingOnly,Disabled

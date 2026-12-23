@@ -1,0 +1,4 @@
+SkuId,AppliesTo,CapabilityStatus,Enabled,ConsumedUnits
+SKU1,User,Enabled,100,96
+SKU2,User,Enabled,50,10
+SKU3,Company,Enabled,1,1

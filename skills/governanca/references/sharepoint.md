@@ -1,0 +1,44 @@
+# SharePoint Online • Arquitetura, provisionamento e ciclo de vida
+
+## Desenhar a arquitetura
+
+Identifique patrocinador, responsáveis pelo conteúdo, público, idiomas, geografia, colaboração externa, classificação, retenção, continuidade e dependências. Desenhe uma estrutura plana de sites com limites claros de autorização. Use hubs para agregar conteúdo e navegação por contexto de negócio. Trate associação, sincronização de permissões de visitantes e autorização como decisões separadas. Documente o impacto de uma reorganização e de alterações de URL.
+
+| Cenário | Escolha inicial | Onde controlar o acesso |
+|---|---|---|
+| Intranet ou área de publicação | Site de comunicação, com editores e leitores separados | Grupos de proprietários, membros e visitantes do SharePoint |
+| Projeto ou equipe que precisa de recursos do Microsoft 365 | Site de equipe conectado a grupo, com Teams se necessário | Proprietários e membros do grupo ou equipe. Leitura isolada via Visitantes no site comum, quando apropriado |
+| Subgrupo confidencial ou colaboração entre equipes | Canal privado ou compartilhado, conforme o público | Associação do canal no Teams. Validar o site próprio |
+| Seção de negócio agregadora | Site registrado como hub, associado a sites relacionados | Definir quem associa sites, quem lê e quais permissões são sincronizadas |
+| Espaço individual de trabalho | OneDrive | Delegação limitada e transferência para área da equipe quando virar acervo institucional |
+
+[Arquitetura da informação](https://learn.microsoft.com/pt-br/sharepoint/information-architecture-modern-experience) · [Hubs](https://learn.microsoft.com/pt-br/sharepoint/planning-hub-sites) · [Permissões modernas](https://learn.microsoft.com/pt-br/sharepoint/modern-experience-sharing-permissions) · [Integração com Teams](https://learn.microsoft.com/pt-br/sharepoint/teams-connected-sites) · [SharePoint e OneDrive](https://learn.microsoft.com/pt-br/sharepoint/introduction)
+
+## Provisionar ou padronizar
+
+1. Preencha a ficha de site. Verifique conflitos de URL, alias, grupo, redirecionamento e sites excluídos. Confirme o idioma base, região, fuso e local de residência dos dados antes da criação. Consulte a descrição de serviço vigente para limites e licenças. Em Multi-Geo confira a localização pretendida, o centro correto e as funções delegadas em cada geografia.
+2. No centro de administração do SharePoint, use Sites → Sites ativos → Criar para sites adequados a essa rota. Para uma equipe, grupo ou canal já existente, localize o site vinculado antes de propor outro. Para política de criação em escala, examine separadamente a criação pelo SharePoint, por Grupos e por Teams.
+3. Defina nomes, classificação, privacidade, responsável titular e substituto conforme política. Para grupos, confira nomenclatura e expiração. Garanta que exista quem receba avisos e possa renovar. Avalie impacto sobre caixa, Planner, Teams e outros recursos associados.
+4. Configure bibliotecas de acordo com os limites de acesso e retenção. Evite quebrar herança por arquivo em grande escala. Use tipos de conteúdo e colunas com nomes internos estáveis, termos gerenciados com responsável e vistas filtradas por colunas indexadas. Planeje versionamento, publicação, aprovação e coautoria. Verifique o efeito de exigir check-out antes de aplicá-lo.
+5. Associe ao hub autorizado, ajuste navegação, pesquisa e páginas. Aplique o rótulo e teto de compartilhamento adequados. Teste com proprietário, colaborador, leitor, pessoa sem vínculo e, se previsto, convidado. Verifique upload, leitura, edição, compartilhamento, pesquisa e acesso por Teams. Use um arquivo sintético nos testes de bloqueio.
+6. Registre IDs, URL final, dono, data da revisão, controles verificados e exceções. Se a criação falhar no meio, reconcilie os artefatos já provisionados antes de repetir. Se houver conteúdo novo, evite excluir o grupo ou o site para desfazer. Isole, preserve, comunique o estado e proponha correção específica.
+
+[Criar sites](https://learn.microsoft.com/pt-br/sharepoint/create-site-collection) · [Criação de sites](https://learn.microsoft.com/pt-br/sharepoint/manage-site-creation) · [Multi-Geo](https://learn.microsoft.com/pt-br/microsoft-365/enterprise/multi-geo-capabilities-in-onedrive-and-sharepoint-online-in-microsoft-365?view=o365-worldwide) · [Limites do serviço](https://learn.microsoft.com/pt-br/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits) · [Nomenclatura de grupos](https://learn.microsoft.com/pt-br/entra/identity/users/groups-naming-policy) · [Expiração de grupos](https://learn.microsoft.com/pt-br/entra/identity/users/groups-lifecycle)
+
+## Corrigir biblioteca, metadados e pesquisa
+
+- Para listas grandes, registre tamanho total, consulta, filtro, ordenação, colunas de pesquisa e escopos únicos. Diferencie limites de vistas dos limites de capacidade. Faça uma vista piloto com filtro seletivo indexado e teste com o público real. Não tente alterar limites do serviço online como se fosse uma instalação local.
+- Para taxonomia, documente idioma, sinônimos, grupo, conjunto e identificador de termo. Valide mudanças em uma biblioteca piloto antes de republicar o tipo de conteúdo. Evite excluir colunas que já armazenam dados. Mapeie fluxos, formulários, modelos e consumidores antes de renomear.
+- Para resultado ausente, compare abertura por URL direta, conta, aprovação, versão publicada, visibilidade de busca e tempo de indexação. Só investigue esquema após resolver o acesso real. Compare propriedade rastreada com propriedade gerenciada, capacidade de consulta e refinamento. Reindexe primeiro a lista ou biblioteca necessária após alteração pertinente, aguarde novo rastreamento e repita a mesma consulta. Teste também um usuário sem permissão. Navegação por público e filtro de busca não protegem o conteúdo.
+- Para SPFx, verifique catálogo, responsável, pacote, dependências, origens e permissões de API pendentes. Avalie alcance organizacional do consentimento, teste em site piloto e registre versão anterior. Retirar o pacote pode deixar concessões ativas. Reavalie-as separadamente.
+
+[Metadados gerenciados](https://learn.microsoft.com/pt-br/sharepoint/managed-metadata) · [Publicação de tipos](https://learn.microsoft.com/pt-br/sharepoint/publish-content-type) · [Esquema de pesquisa](https://learn.microsoft.com/pt-br/sharepoint/manage-search-schema) · [Reindexação](https://learn.microsoft.com/pt-br/sharepoint/crawl-site-content) · [Acesso a APIs](https://learn.microsoft.com/pt-br/sharepoint/api-access)
+
+## Controlar capacidade e ciclo de vida
+
+1. Consulte Sites ativos, relatório de uso e armazenamento do locatário por geografia. Diferencie cotas automáticas e manuais. Não some máximos automáticos como consumo. Compare snapshots compatíveis em bytes. Para previsão, divida capacidade livre pelo crescimento líquido diário positivo em uma janela representativa. Com crescimento nulo, negativo ou dados insuficientes, indique que não há projeção confiável.
+2. Investigue bibliotecas maiores, versões, lixeiras, cópias migradas, políticas de retenção e biblioteca de preservação sem manipular conteúdo protegido. Compare limites herdados e específicos de biblioteca. Estime redução com relatório de armazenamento de versões antes de qualquer limpeza. Reduzir política, aplicar a bibliotecas existentes e aparar versões históricas são operações distintas. A expiração pode excluir permanentemente sem passar pela lixeira.
+3. Se o site estiver somente leitura, confira bloqueio administrativo, cotas e capacidade geral, arquivamento e políticas. Corrija a causa no menor escopo possível. Não desbloqueie automaticamente. Valide leitura e gravação sintética e acompanhe crescimento após a correção.
+4. Para inatividade, confirme data, cobertura, proprietários reais, uso sazonal e dependências. Recolha atestação de negócio, verifique hold, rótulo e restauração. Registre decisão entre manter, transferir, restringir, arquivar ou propor exclusão. Não use inatividade como autorização. Para Archive, confira cobrança, suporte ao tipo de site, impacto nos usuários e prazo de reativação. Para Gestão Avançada do SharePoint, confira disponibilidade por recurso e licença. Sem esses recursos, use inventário, revisão de proprietários e evidência manual.
+
+[Armazenamento](https://learn.microsoft.com/pt-br/sharepoint/manage-site-collection-storage-limits) · [Políticas de versões](https://learn.microsoft.com/pt-br/sharepoint/document-library-version-history-limits) · [Relatório de versões](https://learn.microsoft.com/pt-br/sharepoint/version-storage-report-site) · [Ciclo de vida](https://learn.microsoft.com/pt-br/sharepoint/site-lifecycle-management) · [Gestão avançada](https://learn.microsoft.com/pt-br/sharepoint/advanced-management) · [Archive](https://learn.microsoft.com/pt-br/microsoft-365/archive/archive-manage?view=o365-worldwide)

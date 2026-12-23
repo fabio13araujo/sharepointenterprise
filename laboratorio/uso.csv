@@ -1,0 +1,4 @@
+Site Id,Report Refresh Date,Report Period,Is Deleted,Last Activity Date,Storage Used (Byte),Storage Allocated (Byte)
+S01,2026-06-01,180,False,2026-01-01,850,1000
+S02,2026-06-01,180,False,2026-05-10,300,1000
+S03,2026-06-01,180,False,,220,1000
